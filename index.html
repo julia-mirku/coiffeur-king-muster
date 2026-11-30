@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH" translate="no">
+<html lang="de-CH" translate="no" class="v-new">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1365,10 +1365,6 @@ html.v-new .reviews .quotes li:last-child{border-bottom:1px solid var(--line)!im
 html.v-new .nw-prog{display:block;position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none;overflow:visible}
 html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:100%;transform:translateX(calc(var(--p,0%) - 100%));will-change:transform;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
 html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:12px;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 10px #fff}
-/* Umschalter OLD / NEW (nur Entwurf) */
-.vsw{position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;background:rgba(17,17,17,.92);box-shadow:0 4px 18px rgba(0,0,0,.4);font:600 13px/1 system-ui,sans-serif}
-.vsw button{appearance:none;border:0;margin:0;padding:9px 14px;background:none;color:#fff;cursor:pointer;letter-spacing:.06em}
-.vsw button[aria-pressed="true"]{background:#d6b062;color:#111}
 
 /* Lag 30.11: Glanz pausiert beim Scrollen, animierte Teile auf eigener Ebene (Aussehen unverändert) */
 .arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
@@ -1597,7 +1593,6 @@ html body .about::before,html body .about::after,html body .crops::before,html b
 </footer>
 
 <div class="nw-prog" aria-hidden="true"><i></i></div>
-<div class="vsw" role="group" aria-label="Version"><button type="button" data-v="old" aria-pressed="true">OLD</button><button type="button" data-v="new" aria-pressed="false">NEW</button></div>
 <div class="ribbon" aria-hidden="true">Entwurf – nur zur Ansicht</div>
 </div>
 
@@ -1819,12 +1814,8 @@ html body .about::before,html body .about::after,html body .crops::before,html b
 
 <script id="ideen-29-11">
 (function(){
-  var d=document.documentElement,sw=document.querySelector(".vsw");
-  function setV(v,push){d.classList.toggle("v-new",v==="new");
-    [].forEach.call(sw.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v?"true":"false");});
-    if(push){try{var u=new URL(location.href);if(v==="new"){u.searchParams.set("v","new");}else{u.searchParams.delete("v");}history.replaceState(null,"",u);}catch(e){}}
-    prog();}
-  sw.addEventListener("click",function(e){var b=e.target.closest("button");if(b){setV(b.getAttribute("data-v"),true);}});
+  /* Julia 30.11: «Оставляем новую версию везде» – NEW ist die einzige Version, kein Umschalter mehr */
+  var d=document.documentElement;d.classList.add("v-new");
   /* Leuchtlinie */
   var bar=document.querySelector(".nw-prog i"),tk=false;
   function prog(){if(!bar){return;}var m=document.documentElement.scrollHeight-innerHeight;bar.style.setProperty("--p",(m>0?Math.min(100,scrollY/m*100):0)+"%");}
@@ -1845,8 +1836,7 @@ html body .about::before,html body .about::after,html body .crops::before,html b
   function a11y(){var on=d.classList.contains("v-new");[].forEach.call(document.querySelectorAll("#leistungen [data-wa]"),function(el){if(on){el.setAttribute("tabindex","0");el.setAttribute("role","link");el.setAttribute("aria-label","Termin per WhatsApp: "+nameOf(el));}else{el.removeAttribute("tabindex");el.removeAttribute("role");el.removeAttribute("aria-label");}});}
   new MutationObserver(a11y).observe(d,{attributes:true,attributeFilter:["class"]});
   window.__k1wa=function(i){var els=document.querySelectorAll("#leistungen [data-wa]");return WA+encodeURIComponent("Grüezi, ich möchte einen Termin für "+nameOf(els[i])+".");};
-  var v="old";try{v=new URL(location.href).searchParams.get("v")==="new"?"new":"old";}catch(e){}
-  setV(v,false);a11y();
+  prog();a11y();
 })();
 </script>
 <script id="lag-30-11">(function(){if(!document.getAnimations){return;}var t=0,on=false,L=null;
