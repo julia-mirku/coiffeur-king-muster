@@ -1362,13 +1362,17 @@ html.v-new .reviews .quotes{grid-template-columns:1fr!important}
 html.v-new .reviews .quotes li{grid-column:auto!important;border-bottom:0!important}
 html.v-new .reviews .quotes li:last-child{border-bottom:1px solid var(--line)!important}
 /* Leuchtlinie: Fortschritt der Seite */
-html.v-new .nw-prog{display:block;position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none}
-html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:var(--p,0%);background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
+html.v-new .nw-prog{display:block;position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;pointer-events:none;overflow:visible}
+html.v-new .nw-prog i{position:absolute;left:0;top:0;height:3px;width:100%;transform:translateX(calc(var(--p,0%) - 100%));will-change:transform;background:#fff;box-shadow:0 0 6px #fff,0 0 14px rgba(255,255,255,.7)}
 html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;width:11px;height:12px;background:#fff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);box-shadow:0 0 10px #fff}
 /* Umschalter OLD / NEW (nur Entwurf) */
 .vsw{position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;background:rgba(17,17,17,.92);box-shadow:0 4px 18px rgba(0,0,0,.4);font:600 13px/1 system-ui,sans-serif}
 .vsw button{appearance:none;border:0;margin:0;padding:9px 14px;background:none;color:#fff;cursor:pointer;letter-spacing:.06em}
 .vsw button[aria-pressed="true"]{background:#d6b062;color:#111}
+
+/* Lag 30.11: Glanz pausiert beim Scrollen, animierte Teile auf eigener Ebene (Aussehen unverändert) */
+.arch,.hexcall,.btn[href^="tel:"],.close .wrap,html body .contact .c-btns .btn{will-change:transform}
+html body .about::before,html body .about::after,html body .crops::before,html body .crops::after,html body .reviews::before,html body .reviews::after,html body .hours::before,html body .hours::after,html body .contact::before,html body .contact::after,html body footer.foot::before,html body footer.foot::after{will-change:transform}
 </style>
 </head>
 <body>
@@ -1845,5 +1849,9 @@ html.v-new .nw-prog i::after{content:"";position:absolute;right:-6px;top:-4px;wi
   setV(v,false);a11y();
 })();
 </script>
+<script id="lag-30-11">(function(){if(!document.getAnimations){return;}var t=0,on=false,L=null;
+function list(){return L||[];}function grab(){L=document.getAnimations().filter(function(a){try{return a.effect&&a.effect.getTiming().iterations===Infinity&&a.playState==="running";}catch(e){return false;}});return L;}
+function end(){on=false;list().forEach(function(a){try{a.play();}catch(e){}});}
+addEventListener("scroll",function(){if(!on){on=true;grab().forEach(function(a){try{a.pause();}catch(e){}});}clearTimeout(t);t=setTimeout(end,180);},{passive:true});})();</script>
 </body>
 </html>
